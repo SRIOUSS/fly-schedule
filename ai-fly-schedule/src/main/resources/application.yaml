@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: ai-fly-schedule
+
+  ai:
+    mcp:
+      server:
+        name: flight-search-server
+        version: 1.0.0
+        instructions: "국내 항공권 검색 MCP 서버, 항공권 검색. 공항/항공사 정보 조회 도구를 제공합니다."
+        capabilities:
+          tool: true
+
+data-go-kr:
+  api:
+    url: https://apis.data.go.kr/1613000/DmstcFlightNvgInfo
+    service-key: ${DATA_GO_KR_SERVICE_KEY:oqWzAGWsxHR/cre4r5C2TJD0qw9ldrsGzxIAnDQRIvb31Gt6m/EDMUhczdZ5gIFINhj/QBbAVRTnFuTnBMOJyw==}
+
+logging:
+  level:
+    com.nhnacademy.aiflyschedule: DEBUG
+
+server:
+  port: 8080

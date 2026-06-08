@@ -1,0 +1,16 @@
+package com.nhnacademy.aiflyschedule.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Getter;
+
+@Getter
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class AirlineResponse {
+
+    @JsonProperty("airlineId")
+    private String airlineId;
+
+    @JsonProperty("airlineNm")
+    private String airlineName;
+}

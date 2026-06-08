@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 항공편 검색</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="header-logo">AI 항공편 검색</a>
+    <select class="model-select" id="modelSelect">
+        <option value="gemini">Gemini</option>
+        <option value="ollama">Ollama</option>
+    </select>
+</header>
+
+<div class="main">
+    <div class="chat-container" id="chatContainer">
+        <div class="welcome" id="welcome">
+            <div class="welcome-icon">️</div>
+            <h2>AI 항공편 검색 도우미</h2>
+            <p>자연어로 국내 항공편을 검색해보세요</p>
+            <div class="example-chips">
+                <span class="chip">광주→제주 내일 항공편</span>
+                <span class="chip">오후 2시 이후 광주→제주</span>
+                <span class="chip">5만원 이하 항공편</span>
+                <span class="chip">항공사별 항공편 보기</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-wrap">
+        <div class="input-area">
+            <textarea id="messageInput" placeholder="항공편을 검색해보세요" rows="1"></textarea>
+            <button class="send-btn" id="sendBtn" title="전송">↑</button>
+        </div>
+        <p class="hint">Enter로 전송 · Shift+Enter로 줄바꿈</p>
+    </div>
+</div>
+
+<script src="/js/chat.js"></script>
+</body>
+</html>
