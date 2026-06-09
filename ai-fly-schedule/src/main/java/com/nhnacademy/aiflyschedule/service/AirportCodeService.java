@@ -13,7 +13,7 @@ public class AirportCodeService {
 
     private final ApiClientService apiClientService;
 
-    @Cacheable(value = "airportCodes", key = "#airportName")
+    @Cacheable(value = "airportCodes", key = "#airportName", unless = "#result.empty")
     public String getAirportCode(String airportName) {
         log.info("공항 코드 API 조회: {}", airportName);
         String normalized = normalize(airportName);

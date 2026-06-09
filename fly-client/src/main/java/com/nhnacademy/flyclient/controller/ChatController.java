@@ -1,9 +1,11 @@
 package com.nhnacademy.flyclient.controller;
 
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,9 +28,12 @@ public class ChatController {
     @GetMapping("/api/chat")
     public String chat(
             @RequestParam String message,
-            @RequestParam(defaultValue = "gemini") String model) {
-        
-        log.info("Chat API 호출 (model={}): {}", model, message);
+            @RequestParam(defaultValue = "gemini") String model,
+            HttpSession session) {
+
+        String conversationId = session.getId();
+
+        log.info("Chat API 호출 (model={}, session={}): {}", model, conversationId, message);
 
         ChatClient selectedClient = "ollama".equalsIgnoreCase(model) 
                 ? ollamaChatClient 
@@ -37,6 +42,7 @@ public class ChatController {
         try {
             String response = selectedClient.prompt()
                     .user(message)
+                    .advisors(advisorSpec -> advisorSpec.param(ChatMemory.CONVERSATION_ID, conversationId))
                     .call()
                     .content();
             

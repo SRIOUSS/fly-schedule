@@ -14,7 +14,7 @@ spring:
 data-go-kr:
   api:
     url: https://apis.data.go.kr/1613000/DmstcFlightNvgInfo
-    service-key: ${DATA_GO_KR_SERVICE_KEY:oqWzAGWsxHR/cre4r5C2TJD0qw9ldrsGzxIAnDQRIvb31Gt6m/EDMUhczdZ5gIFINhj/QBbAVRTnFuTnBMOJyw==}
+    service-key: ${DATA_GO_KR_SERVICE_KEY}
 
 logging:
   level:

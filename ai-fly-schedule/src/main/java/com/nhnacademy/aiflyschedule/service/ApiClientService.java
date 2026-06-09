@@ -28,7 +28,7 @@ public class ApiClientService {
         this.restClient = restClient;
     }
 
-    @Cacheable(value = "flights", key = "#depAirportId + '-' + #arrAirportId + '-' + #data")
+    @Cacheable(value = "flights", key = "#depAirportId + '-' + #arrAirportId + '-' + #data", unless = "#result.empty")
     public List<FlightInfoResponse> getFlightSchedule(String depAirportId,
                                                       String arrAirportId,
                                                       String data) {
@@ -65,7 +65,7 @@ public class ApiClientService {
         }
     }
 
-    @Cacheable(value = "airportList", key = "#root.methodName")
+    @Cacheable(value = "airportList", key = "#root.methodName", unless = "#result.empty")
     public List<AirportResponse> getAirportList() {
         try {
             ApiResponseWrapper<AirportResponse> response = restClient.get()
@@ -95,7 +95,7 @@ public class ApiClientService {
         }
     }
 
-    @Cacheable(value = "airlineCodes", key = "#root.methodName")
+    @Cacheable(value = "airlineCodes", key = "#root.methodName",unless = "#result.empty")
     public List<AirlineResponse> getAirlineList() {
         try {
             ApiResponseWrapper<AirlineResponse> response = restClient.get()

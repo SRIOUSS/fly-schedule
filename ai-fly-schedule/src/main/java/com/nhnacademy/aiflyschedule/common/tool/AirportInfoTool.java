@@ -5,7 +5,6 @@ import com.nhnacademy.aiflyschedule.service.AirportCodeService;
 import com.nhnacademy.aiflyschedule.service.ApiClientService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springaicommunity.mcp.annotation.McpTool;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
