@@ -47,7 +47,7 @@ public class FlightService {
                                                               String date,
                                                               String afterTime
     ) {
-        return flightGroupingService.groupByAirlineFilterBtTime(getFlights(departure, arrival, date), afterTime);
+        return flightGroupingService.groupByAirlineFilterByTime(getFlights(departure, arrival, date), afterTime);
     }
 
     public Map<String, List<FlightInfoResponse>> filterByPrice(String departure,
