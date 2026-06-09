@@ -1,9 +1,7 @@
 package com.nhnacademy.aiflyschedule.common.tool;
 
-import com.nhnacademy.aiflyschedule.common.util.DateUtil;
 import com.nhnacademy.aiflyschedule.dto.FlightInfoResponse;
-import com.nhnacademy.aiflyschedule.service.AirportCodeService;
-import com.nhnacademy.aiflyschedule.service.ApiClientService;
+import com.nhnacademy.aiflyschedule.service.FlightService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
@@ -12,26 +10,13 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class FlightSearchTool {
 
-    private final ApiClientService apiClientService;
-    private final AirportCodeService airportCodeService;
-
-    private List<FlightInfoResponse> getFlights(String departure, String arrival, String date) {
-        String depAirportId = airportCodeService.getAirportCode(departure);
-        String arrAirportId = airportCodeService.getAirportCode(arrival);
-        String parsedDate = DateUtil.parseDate(date);
-        log.info("항공편 조회: {} ({}) -> {} ({}) / {}",
-                departure, depAirportId, arrival, arrAirportId, parsedDate);
-
-        return apiClientService.getFlightSchedule(depAirportId, arrAirportId, parsedDate);
-    }
+    private final FlightService flightService;
 
     @Tool(description = """
             ## 항공편을 검색
@@ -66,8 +51,7 @@ public class FlightSearchTool {
                                                                         @ToolParam(description = "도착 공항 이름 한글 (예: 제주, 김포, 부산") String arrival,
                                                                         @ToolParam(description = "날짜 - 내일, 모레 또는 YYYY-MM-DD (예: 2026-06-08)") String date
     ) {
-        return getFlights(departure, arrival, date).stream()
-                .collect(Collectors.groupingBy(FlightInfoResponse::getAirlineName));
+        return flightService.searchByAirline(departure, arrival, date);
     }
 
     @Tool(description = """
@@ -94,10 +78,7 @@ public class FlightSearchTool {
                                                               @ToolParam(description = "날짜 - 내일, 모레 또는 YYYY-MM-DD (예: 2026-06-08)") String date,
                                                               @ToolParam(description = "이 시간 이후 - 24시간 형식 4자리 숫자 (오전 9시 → 0900, 오후 2시 → 1400, 저녁 6시 → 1800)") String afterTime
     ) {
-        String timeFilter = afterTime.replace(":", "");
-        return getFlights(departure, arrival, date).stream()
-                .filter(f -> f.getDepartureTime().substring(8).compareTo(timeFilter) >= 0)
-                .collect(Collectors.groupingBy(FlightInfoResponse::getAirlineName));
+        return flightService.filterByTime(departure, arrival, date, afterTime);
     }
 
     @Tool(description = """
@@ -126,10 +107,6 @@ public class FlightSearchTool {
                                                                @ToolParam(description = "최소 가격 (원)") Integer minPrice,
                                                                @ToolParam(description = "최대 가격 (원)") Integer maxPrice
     ) {
-        return getFlights(departure, arrival, date).stream()
-                .filter(f -> f.getEconomyCharge() > 0)
-                .filter(f -> (Objects.isNull(minPrice) || f.getEconomyCharge() >= minPrice)
-                        && (Objects.isNull(maxPrice) || f.getEconomyCharge() <= maxPrice))
-                .collect(Collectors.groupingBy(FlightInfoResponse::getAirlineName));
+        return flightService.filterByPrice(departure, arrival, date, minPrice, maxPrice);
     }
 }

@@ -23,7 +23,7 @@ public class FlightGroupingService {
         return flights.stream().collect(Collectors.groupingBy(f -> toTimeSlot(f.getDepartureTime())));
     }
 
-    public Map<String, List<FlightInfoResponse>> groupByAirlineFilterBtTime(List<FlightInfoResponse> flights, String afterTime) {
+    public Map<String, List<FlightInfoResponse>> groupByAirlineFilterByTime(List<FlightInfoResponse> flights, String afterTime) {
         String timeFilter = afterTime.replace(":", "");
         return flights.stream()
                 .filter(f -> f.getDepartureTime().substring(8).compareTo(timeFilter) >= 0)

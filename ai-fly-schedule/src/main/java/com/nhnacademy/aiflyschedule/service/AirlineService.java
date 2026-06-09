@@ -18,7 +18,7 @@ public class AirlineService {
         return apiClientService.getAirlineList();
     }
 
-    public String getAirline(String airlineName) {
+    public String getAirlineId(String airlineName) {
         return apiClientService.getAirlineList()
                 .stream()
                 .filter(airlineResponse -> airlineResponse.getAirlineName().equals(airlineName))

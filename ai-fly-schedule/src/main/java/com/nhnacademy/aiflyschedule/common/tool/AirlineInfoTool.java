@@ -1,6 +1,7 @@
 package com.nhnacademy.aiflyschedule.common.tool;
 
 import com.nhnacademy.aiflyschedule.dto.AirlineResponse;
+import com.nhnacademy.aiflyschedule.service.AirlineService;
 import com.nhnacademy.aiflyschedule.service.ApiClientService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AirlineInfoTool {
 
-    private final ApiClientService apiClientService;
+    private final AirlineService airlineService;
 
     @Tool(description = """
             ## 전체 항공사 조회
@@ -28,7 +29,7 @@ public class AirlineInfoTool {
             """)
     public List<AirlineResponse> getAirlineList() {
         log.info("Tool 호출: getAirlineList()");
-        return apiClientService.getAirlineList();
+        return airlineService.getAirlineList();
     }
 
     @Tool(description = """
@@ -44,11 +45,6 @@ public class AirlineInfoTool {
             """)
     public String getAirlineId(@ToolParam(description = "항공사 이름 (예: 아시아나항공, 대한항공, 제주항공") String airlineName) {
         log.info("Tool 호출: getAirlineId({})", airlineName);
-        return apiClientService.getAirlineList()
-                .stream()
-                .filter(a -> a.getAirlineName().equals(airlineName))
-                .map(AirlineResponse::getAirlineId)
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 항공사: %s".formatted(airlineName)));
+        return airlineService.getAirlineId(airlineName);
     }
 }
