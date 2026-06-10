@@ -22,6 +22,7 @@ import java.util.function.Function;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
 class ApiClientServiceTest {
@@ -46,7 +47,7 @@ class ApiClientServiceTest {
 
     @BeforeEach
     void setUp() {
-        given(apiProperties.getServiceKey()).willReturn("testServiceKey");
+        lenient().when(apiProperties.getServiceKey()).thenReturn("testServiceKey");
         given(restClient.get()).willReturn(requestHeadersUriSpec);
         given(requestHeadersUriSpec.uri(any(Function.class))).willReturn(requestHeadersSpec);
         given(requestHeadersSpec.retrieve()).willReturn(responseSpec);

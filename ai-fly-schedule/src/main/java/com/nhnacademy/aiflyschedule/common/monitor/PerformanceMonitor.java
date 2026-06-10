@@ -25,4 +25,20 @@ public class PerformanceMonitor {
         maxDurations.computeIfAbsent(toolName, k -> new AtomicLong(0))
                 .updateAndGet(current -> Math.max(current, duration));
     }
+
+    public int getCallCount(String toolName) {
+        return callCounts.getOrDefault(toolName, new AtomicInteger(0)).get();
+    }
+
+    public long getTotalDuration(String toolName) {
+        return totalDurations.getOrDefault(toolName, new AtomicLong(0)).get();
+    }
+
+    public long getMinDuration(String toolName) {
+        return minDurations.getOrDefault(toolName, new AtomicLong(0)).get();
+    }
+
+    public long getMaxDuration(String toolName) {
+        return maxDurations.getOrDefault(toolName, new AtomicLong(0)).get();
+    }
 }
