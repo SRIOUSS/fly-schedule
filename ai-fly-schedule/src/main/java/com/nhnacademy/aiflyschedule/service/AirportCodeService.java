@@ -30,5 +30,4 @@ public class AirportCodeService {
                 .replace("공항", "")
                 .replaceAll("\\(.*\\)", "");
     }
-
 }
