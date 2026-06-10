@@ -25,32 +25,4 @@ public class PerformanceMonitor {
         maxDurations.computeIfAbsent(toolName, k -> new AtomicLong(0))
                 .updateAndGet(current -> Math.max(current, duration));
     }
-
-    public void printStatistics() {
-        log.info("==================== Tool 성능 통계 ====================");
-        callCounts.forEach((toolName, count) -> {
-            long total = totalDurations.get(toolName).get();
-            long min = minDurations.get(toolName).get();
-            long max = maxDurations.get(toolName).get();
-            double avg = (double) total / count.get();
-
-            log.info("Tool: {}", toolName);
-            log.info("  호출 횟수: {}", count.get());
-            log.info("  총 실행 시간: {}ms ({}초)", total, total / 1000.0);
-            log.info("  평균 실행 시간: {}ms", String.format("%.2f", avg));
-            log.info("  최소 실행 시간: {}ms", min);
-            log.info("  최대 실행 시간: {}ms", max);
-            log.info("--------------------------------------------------");
-        });
-        log.info("======================================================");
-    }
-
-    public void reset() {
-        callCounts.clear();
-        totalDurations.clear();
-        minDurations.clear();
-        maxDurations.clear();
-        log.info("성능 통계가 초기화 됨");
-    }
-
 }
