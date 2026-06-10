@@ -20,7 +20,7 @@ public class ToolErrorHandlingAspect {
             return joinPoint.proceed();
         } catch (Exception e) {
             log.error("Tool 실행 실패: {}", toolName);
-            return "항공편 검색 중 오류가 발생했습니다: %s".formatted(e.getMessage());
+            throw e;
         }
     }
 }
