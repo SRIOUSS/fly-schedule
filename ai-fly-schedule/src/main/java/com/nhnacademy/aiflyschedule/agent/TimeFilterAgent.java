@@ -55,7 +55,7 @@ public class TimeFilterAgent {
         return filterByTime(flights, depTime -> !depTime.isAfter(beforeTime));
     }
 
-    private List<FlightInfoResponse> filterByTime(List<FlightInfoResponse> flights, Predicate<LocalTime> condition) {
+    private List<FlightInfoResponse> filterByTime(List<FlightInfoResponse> flights, Predicate<LocalTime> condition) {  // 조건을 파라미터로 받기위해서
         if (flights == null || flights.isEmpty()) {
             return List.of();
         }
